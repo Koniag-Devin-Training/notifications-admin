@@ -8,6 +8,7 @@ from app import config
 user_is_logged_in = login_required
 
 
+# Get User Permissions
 def user_has_permissions(*permissions, **permission_kwargs):
     def wrap(func):
         @wraps(func)
@@ -23,6 +24,7 @@ def user_has_permissions(*permissions, **permission_kwargs):
     return wrap
 
 
+# Is user a government user
 def user_is_gov_user(f):
     @wraps(f)
     def wrapped(*args, **kwargs):
